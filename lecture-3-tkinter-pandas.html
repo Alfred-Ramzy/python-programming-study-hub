@@ -1,0 +1,1067 @@
+<!-- Made By Alfred Ramzy (Alfredo) -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Tkinter + Pandas | Alfred Ramzy (Alfredo)</title>
+  <meta name="description" content="شرح Tkinter و Pandas بطريقة سهلة — نوافذ، أزرار، تنظيف بيانات">
+  <meta name="author" content="Alfred Ramzy (Alfredo)">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="lecture.css">
+</head>
+<body class="has-course-nav has-credit-badge">
+
+  <!-- Course Navigation -->
+  <nav class="course-nav" aria-label="تنقل المحاضرات">
+    <div class="course-nav__inner">
+      <a href="index.html" class="course-nav__link course-nav__home">🏠 الرئيسية</a>
+      <span class="course-nav__label">المحاضرة <span>3</span> من 3 — Tkinter &amp; Pandas</span>
+      <a href="lecture-2-oop-advanced.html" class="course-nav__link">← السابق</a>
+      <span class="course-nav__link course-nav__link--disabled">التالي →</span>
+    </div>
+  </nav>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <div class="nav__inner">
+      <span class="nav__logo">🐍 Python Edu</span>
+      <span class="author-credit author-credit--header">Made By Alfred Ramzy (Alfredo)</span>
+      <button class="btn-icon nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <ul class="nav__links">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#tkintro">Tkinter</a></li>
+        <li><a href="#basic-window">أول نافذة</a></li>
+        <li><a href="#widgets">Widgets</a></li>
+        <li><a href="#programs">برامج</a></li>
+        <li><a href="#mistakes">أخطاء</a></li>
+        <li><a href="#pandas-intro">Pandas</a></li>
+        <li><a href="#cheatsheet">Cheat Sheet</a></li>
+        <li><a href="#quiz">اختبار</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="btn-icon" id="teacherToggle" aria-label="وضع المعلم" title="وضع المعلم">👨‍🏫</button>
+        <button class="btn-icon" id="themeToggle" aria-label="تبديل الوضع">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="hero">
+      <div class="container hero__content">
+        <h1>Python GUI Programs with Tkinter + Data Preprocessing</h1>
+        <p class="author-credit author-credit--hero">Made By Alfred Ramzy (Alfredo)</p>
+        <p class="hero__subtitle">شرح عملي وبصري لـ Tkinter و Pandas بطريقة سهلة — مناسب للشرح المباشر في الفصل</p>
+
+        <div class="hero__cards">
+          <div class="hero-card hero-card--tkinter">
+            <h3>🖥️ Tkinter GUI</h3>
+            <p>نوافذ، أزرار، Labels، Inputs — تعلم تبني واجهات رسومية زي البرامج الحقيقية</p>
+          </div>
+          <div class="hero-card hero-card--pandas">
+            <h3>📊 Pandas</h3>
+            <p>قراءة CSV، تنظيف البيانات، Missing Values، Duplicates — تجهيز الداتا قبل التحليل</p>
+          </div>
+        </div>
+
+        <div class="hero__buttons">
+          <a href="#tkintro" class="btn btn-tkinter">ابدأ Tkinter</a>
+          <a href="#pandas-intro" class="btn btn-pandas">ابدأ Pandas</a>
+          <a href="#cheatsheet" class="btn btn-outline">Quick Cheat Sheet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TKINTER INTRO ===== -->
+    <section id="tkintro">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge badge-tkinter">Tkinter</span>
+          <h2>إيه هو الـ GUI؟</h2>
+          <p>GUI = Graphical User Interface — واجهة رسومية بتخلي المستخدم يتعامل مع البرنامج بشكل بصري</p>
+        </div>
+
+        <div class="card mb-1">
+          <p><strong>GUI</strong> يعني المستخدم يشوف نوافذ وأزرار وحقول كتابة — مش بيكتب أوامر في الـ Terminal بس.</p>
+          <p class="mt-1">Tkinter مكتبة مدمجة في Python — مجانية ومش محتاجة تنزيل حاجة إضافية.</p>
+        </div>
+
+        <div class="compare-grid mt-2">
+          <div class="compare-card compare-card--terminal">
+            <h4>💻 Terminal App</h4>
+            <p style="margin-top:1rem;">&gt; enter name:<br>&gt; ahmed<br>&gt; enter age:<br>&gt; 20</p>
+            <p style="margin-top:0.75rem;color:#8f8;">المستخدم بيكتب أوامر سطر بسطر</p>
+          </div>
+          <div class="compare-card compare-card--gui">
+            <h4>🖼️ GUI App</h4>
+            <div class="gui-window" style="max-width:260px;margin:1rem auto;">
+              <div class="gui-window__titlebar">
+                <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                <span class="gui-window__title">My App</span>
+              </div>
+              <div class="gui-window__body">
+                <span class="gui-label">Name:</span>
+                <input class="gui-entry" placeholder="اكتب هنا" readonly>
+                <button class="gui-btn">Submit</button>
+              </div>
+            </div>
+            <p>نافذة فيها Label و Entry و Button</p>
+          </div>
+        </div>
+
+        <div class="flow-diagram">
+          <div class="flow-box">🐍 Python Code</div>
+          <span class="flow-arrow">←</span>
+          <div class="flow-box">📦 Tkinter</div>
+          <span class="flow-arrow">←</span>
+          <div class="flow-box">🖥️ Visual Window</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FIRST BASIC WINDOW ===== -->
+    <section id="basic-window">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge badge-tkinter">الدرس الأول</span>
+          <h2>أول نافذة Tkinter — بالتفصيل</h2>
+          <p>ده أبسط برنامج GUI — نافذة فاضية بعنوان Hello Python</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header">
+                <span class="code-block__lang">Python</span>
+                <button class="btn-copy" type="button">نسخ</button>
+              </div>
+              <pre><code>from tkinter import *
+
+window = Tk()
+window.title('Hello Python')
+window.geometry("300x200")
+window.mainloop()</code></pre>
+            </div>
+
+            <ul class="line-explain">
+              <li><code>from tkinter import *</code> — استيراد أدوات Tkinter</li>
+              <li><code>window = Tk()</code> — إنشاء النافذة الرئيسية</li>
+              <li><code>title('Hello Python')</code> — عنوان النافذة في الشريط العلوي</li>
+              <li><code>geometry("300x200")</code> — عرض 300 وارتفاع 200 بكسل</li>
+              <li><code>mainloop()</code> — يخلي النافذة مفتوحة وتستنى النقر والكتابة</li>
+            </ul>
+
+            <div class="info-box info-box--exam">
+              <strong>💡 نصيحة امتحان</strong>
+              من غير <code>mainloop()</code> النافذة هتظهر وتقفل فوراً — دايماً آخر سطر تقريباً!
+            </div>
+          </div>
+
+          <div>
+            <h4>معاينة بصرية للنافذة</h4>
+            <div class="gui-preview-wrap">
+              <div class="gui-window" style="width:300px;min-height:160px;">
+                <div class="gui-window__titlebar">
+                  <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                  <span class="gui-window__title">Hello Python</span>
+                </div>
+                <div class="gui-window__body" style="min-height:120px;background:#fff;">
+                  <span style="color:#aaa;font-size:0.85rem;">منطقة المحتوى (فاضية)</span>
+                </div>
+                <span class="gui-window__size-badge">300 × 200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <h3>شرح geometry بالتفصيل</h3>
+          <p><code dir="ltr">geometry("WidthxHeight")</code> — مثال: <code dir="ltr">"300x200"</code></p>
+          <p class="mt-1"><code dir="ltr">geometry("300x200+400+300")</code></p>
+          <table class="data-table mt-1">
+            <thead><tr><th>الجزء</th><th>المعنى</th></tr></thead>
+            <tbody>
+              <tr><td>300</td><td>العرض (Width)</td></tr>
+              <tr><td>200</td><td>الارتفاع (Height)</td></tr>
+              <tr><td>400</td><td>موقع X من الشمال</td></tr>
+              <tr><td>300</td><td>موقع Y من فوق</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card mt-2">
+          <h3>🎮 تجربة تفاعلية — geometry</h3>
+          <div class="geometry-demo">
+            <div class="geometry-controls">
+              <label>العرض (Width): <span id="geoWidthVal">400</span></label>
+              <input type="range" id="geoWidth" min="150" max="500" value="400">
+              <label>الارتفاع (Height): <span id="geoHeightVal">300</span></label>
+              <input type="range" id="geoHeight" min="100" max="400" value="300">
+              <label>موقع X: <span id="geoXVal">200</span></label>
+              <input type="range" id="geoX" min="0" max="800" value="200">
+              <label>موقع Y: <span id="geoYVal">100</span></label>
+              <input type="range" id="geoY" min="0" max="600" value="100">
+              <p>النص اللي هتكتبه في Python:</p>
+              <div class="geometry-output" id="geoOutput">"400x300+200+100"</div>
+            </div>
+            <div class="geometry-canvas-wrap" id="geoCanvas">
+              <div class="gui-window" id="geoPreview" style="width:140px;">
+                <div class="gui-window__titlebar">
+                  <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                  <span class="gui-window__title">Hello Python</span>
+                </div>
+                <div class="gui-window__body" style="min-height:60px;"></div>
+                <span class="gui-window__size-badge">400 × 300</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WIDGETS OVERVIEW ===== -->
+    <section id="widgets">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge badge-tkinter">Widgets</span>
+          <h2>Widgets — لبنات الواجهة</h2>
+          <p>كل عنصر في الشاشة اسمه Widget — زي قطع الليجو اللي بتبني بيها البرنامج</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card widget-card">
+            <div class="widget-card__icon">🏷️</div>
+            <h4>Label</h4>
+            <p>نص ظاهر — مش للكتابة</p>
+            <div class="widget-card__preview"><span class="gui-label">Username</span></div>
+            <code class="widget-card__syntax">Label(window, text="...")</code>
+          </div>
+          <div class="card widget-card">
+            <div class="widget-card__icon">✏️</div>
+            <h4>Entry</h4>
+            <p>خانة كتابة سطر واحد</p>
+            <div class="widget-card__preview"><input class="gui-entry" placeholder="..." readonly></div>
+            <code class="widget-card__syntax">Entry(window)</code>
+          </div>
+          <div class="card widget-card">
+            <div class="widget-card__icon">🔘</div>
+            <h4>Button</h4>
+            <p>زرار — لما تدوس يشتغل function</p>
+            <div class="widget-card__preview"><button class="gui-btn">Click</button></div>
+            <code class="widget-card__syntax">Button(window, command=fn)</code>
+          </div>
+          <div class="card widget-card">
+            <div class="widget-card__icon">⭕</div>
+            <h4>Radiobutton</h4>
+            <p>اختيار واحد بس من مجموعة</p>
+            <div class="widget-card__preview gui-radio-group" style="min-height:auto;">
+              <label class="gui-radio"><input type="radio" name="w" checked> Male</label>
+            </div>
+            <code class="widget-card__syntax">Radiobutton(..., value=1)</code>
+          </div>
+          <div class="card widget-card">
+            <div class="widget-card__icon">☑️</div>
+            <h4>Checkbutton</h4>
+            <p>اختيارات متعددة مستقلة</p>
+            <div class="widget-card__preview gui-check-group" style="min-height:auto;">
+              <label class="gui-check"><input type="checkbox" checked> Red</label>
+            </div>
+            <code class="widget-card__syntax">Checkbutton(window, text="Red")</code>
+          </div>
+          <div class="card widget-card">
+            <div class="widget-card__icon">📦</div>
+            <h4>Frame</h4>
+            <p>حاوية لتنظيم العناصر</p>
+            <div class="widget-card__preview" style="border:2px dashed var(--tkinter);">Frame</div>
+            <code class="widget-card__syntax">Frame(window)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LABEL ===== -->
+    <section id="label-widget">
+      <div class="container">
+        <div class="section-header">
+          <h2>Label — عرض النص</h2>
+          <p>بيظهر نص أو صورة — المستخدم مش بيكتب فيه</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>L = Label(window, text="Username")
+L.pack()</code></pre>
+            </div>
+            <ul class="line-explain">
+              <li><code>Label()</code> — ينشئ نص</li>
+              <li><code>text="Username"</code> — اللي هيظهر</li>
+              <li><code>pack()</code> — يحطه على الشاشة</li>
+            </ul>
+            <div class="code-block mt-1">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>L2 = Label(window, text="Username", bg='red', bd=20)
+L2.pack()</code></pre>
+            </div>
+            <ul class="line-explain">
+              <li><code>bg</code> — لون الخلفية (background)</li>
+              <li><code>bd</code> — سُمك الإطار (border)</li>
+            </ul>
+            <div class="code-block mt-1">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>logo = PhotoImage(file="bis.png")
+L3 = Label(window, image=logo)
+L3.pack()</code></pre>
+            </div>
+            <div class="info-box info-box--warn">
+              <strong>⚠️ انتبه</strong>
+              ملف الصورة لازم يكون في نفس فولدر البرنامج — وامتداد مدعوم (png, gif, ...)
+            </div>
+          </div>
+          <div>
+            <div class="demo-panel">
+              <h4>معاينة Label عادي</h4>
+              <div class="gui-window" style="max-width:280px;margin:0 auto;">
+                <div class="gui-window__titlebar">
+                  <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                  <span class="gui-window__title">Label Demo</span>
+                </div>
+                <div class="gui-window__body"><span class="gui-label" style="background:#ddd;padding:4px 12px;">Username</span></div>
+              </div>
+            </div>
+            <div class="demo-panel mt-1">
+              <h4>Label بخلفية حمراء وإطار</h4>
+              <div class="gui-window" style="max-width:280px;margin:0 auto;">
+                <div class="gui-window__body"><span class="gui-label gui-label--red">Username</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ENTRY ===== -->
+    <section id="entry-widget">
+      <div class="container">
+        <div class="section-header">
+          <h2>Entry — خانة الإدخال</h2>
+          <p>سطر واحد للكتابة — اسم مستخدم، إيميل، وزن، طول، ...</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>E1 = Entry(window, bd=7)
+E1.pack()</code></pre>
+            </div>
+            <table class="data-table cheat-table">
+              <thead><tr><th>الأمر</th><th>المعنى</th></tr></thead>
+              <tbody>
+                <tr><td><code>E1.get()</code></td><td>يقرأ اللي المستخدم كتبه</td></tr>
+                <tr><td><code>E1.delete(0, 'end')</code></td><td>يمسح الخانة</td></tr>
+                <tr><td><code>E1.insert(0, value)</code></td><td>يحط قيمة جوه الخانة</td></tr>
+              </tbody>
+            </table>
+            <div class="code-block mt-1">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>L1.pack(side=LEFT)
+E1.pack(side=RIGHT)</code></pre>
+            </div>
+            <p class="mt-1"><code>side=LEFT</code> — على الشمال | <code>side=RIGHT</code> — على اليمين</p>
+          </div>
+          <div class="demo-panel">
+            <h4>Label جنب Entry</h4>
+            <div class="gui-window" style="max-width:320px;margin:0 auto;">
+              <div class="gui-window__body">
+                <div class="gui-row">
+                  <span class="gui-label" style="background:transparent;">Username</span>
+                  <input class="gui-entry" placeholder="اكتب اسمك">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUTTON + COMMAND ===== -->
+    <section id="button-widget">
+      <div class="container">
+        <div class="section-header">
+          <h2>Button + command — مهم جداً!</h2>
+          <p>الزرار بينفّذ function لما المستخدم يدوس عليه</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>def hello():
+    output_label.config(text="Hello!")
+
+Button(window, text="Click Me", command=hello)</code></pre>
+            </div>
+            <div class="info-box info-box--mistake">
+              <strong>❌ خطأ شائع</strong>
+              <code>command=hello()</code> — بينفّذ الدالة فوراً عند إنشاء الزرار!<br>
+              <strong>✅ الصح:</strong> <code>command=hello</code> — ينتظر الضغطة
+            </div>
+            <div class="info-box info-box--exam">
+              <strong>📝 امتحان</strong>
+              لو شفت <code>()</code> بعد اسم الدالة في command — غالباً غلط!
+            </div>
+          </div>
+          <div class="demo-panel">
+            <h4>جرب بنفسك — محاكاة Tkinter</h4>
+            <div class="gui-window" style="max-width:300px;margin:0 auto;">
+              <div class="gui-window__titlebar">
+                <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                <span class="gui-window__title">Button Demo</span>
+              </div>
+              <div class="gui-window__body">
+                <button class="gui-btn" id="cmdDemoBtn">Click Me</button>
+                <p class="gui-output" id="cmdDemoOutput">اضغط الزرار...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MESSAGE BOX ===== -->
+    <section id="messagebox">
+      <div class="container">
+        <div class="section-header">
+          <h2>Message Box — رسالة منبثقة</h2>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>from tkinter.messagebox import showinfo
+
+Button(
+    window,
+    text="Submit",
+    command=lambda: showinfo("Welcome", "Submitted Successfully")
+)</code></pre>
+            </div>
+            <ul class="line-explain">
+              <li><code>showinfo(title, message)</code> — عنوان ورسالة</li>
+              <li><code>lambda</code> — تأجيل التنفيذ لحد ما يدوس</li>
+            </ul>
+          </div>
+          <div class="demo-panel text-center">
+            <button class="gui-btn" id="msgboxDemoBtn">Submit</button>
+            <p class="mt-1" style="color:var(--text-muted);">هيظهر popup زي Tkinter</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Message box overlay -->
+    <div class="msgbox-overlay" id="msgboxOverlay" role="dialog" aria-modal="true">
+      <div class="msgbox">
+        <div class="msgbox__title">Welcome</div>
+        <div class="msgbox__body">Submitted Successfully</div>
+        <div class="msgbox__footer">
+          <button class="gui-btn" id="msgboxClose">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RADIO VS CHECK ===== -->
+    <section id="radio-check">
+      <div class="container">
+        <div class="section-header">
+          <h2>Radiobutton vs Checkbutton</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>⭕ Radiobutton — واحد بس</h4>
+            <p>Male <strong>أو</strong> Female — مش الاتنين</p>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>Radiobutton(window, text="Male", value=1)
+Radiobutton(window, text="Female", value=2)</code></pre>
+            </div>
+            <div class="gui-window" style="max-width:220px;margin-top:1rem;">
+              <div class="gui-window__body gui-radio-group">
+                <label class="gui-radio"><input type="radio" name="demoR" checked> Male</label>
+                <label class="gui-radio"><input type="radio" name="demoR"> Female</label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>☑️ Checkbutton — أكتر من واحد</h4>
+            <p>Red <strong>و</strong> Blue — ممكن الاتنين</p>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>Checkbutton(window, text="Red")
+Checkbutton(window, text="Blue")</code></pre>
+            </div>
+            <div class="gui-window" style="max-width:220px;margin-top:1rem;">
+              <div class="gui-window__body gui-check-group">
+                <label class="gui-check"><input type="checkbox" checked> Red</label>
+                <label class="gui-check"><input type="checkbox"> Blue</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <table class="data-table mt-2">
+          <thead><tr><th></th><th>Radiobutton</th><th>Checkbutton</th></tr></thead>
+          <tbody>
+            <tr><td>عدد الاختيارات</td><td>واحد من مجموعة</td><td>عدة خيارات مستقلة</td></tr>
+            <tr><td>مثال</td><td>النوع: ذكر/أنثى</td><td>ألوان: أحمر، أزرق</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== FRAME ===== -->
+    <section id="frame-widget">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frame — تنظيم الواجهة</h2>
+          <p>Frame زي أوضة — والـ widgets أثاث جواها</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>frame = Frame(window)
+frame.pack()
+
+L1 = Label(frame, text="Username")
+L1.pack()
+
+E1 = Entry(frame)
+E1.pack()</code></pre>
+            </div>
+            <div class="frame-diagram mt-1">
+Main Window<br>
+└── Frame<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── Label<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── Entry<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── Button
+            </div>
+            <div class="code-block mt-1">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>frame1.pack(side=LEFT)
+frame2.pack(side=RIGHT)
+frame3.pack(side=BOTTOM)</code></pre>
+            </div>
+          </div>
+          <div>
+            <h4>تخطيط 3 Frames</h4>
+            <div class="frames-layout gui-window" style="padding:0.5rem;min-height:220px;">
+              <div class="frames-layout__top">
+                <div class="frames-layout__frame">frame1 LEFT<br>Labels</div>
+                <div class="frames-layout__frame">frame2 RIGHT<br>Entries</div>
+              </div>
+              <div class="frames-layout__bottom">frame3 BOTTOM — Buttons</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CORE ACTIONS ===== -->
+    <section id="core-actions">
+      <div class="container">
+        <div class="section-header">
+          <h2>أهم أوامر Tkinter — Cheat Table</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table cheat-table">
+            <thead>
+              <tr><th>الإجراء</th><th>الكود</th><th>يستخدم مع</th><th>المعنى</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>قراءة إدخال</td><td><code>E1.get()</code></td><td>Entry</td><td>يقرأ اللي المستخدم كتبه</td></tr>
+              <tr><td>تحديث نص</td><td><code>label.config(text="...")</code></td><td>Label</td><td>يغير النص المعروض</td></tr>
+              <tr><td>مسح إدخال</td><td><code>E1.delete(0, 'end')</code></td><td>Entry</td><td>يمسح الخانة</td></tr>
+              <tr><td>إدخال قيمة</td><td><code>E1.insert(0, value)</code></td><td>Entry</td><td>يحط قيمة في الخانة</td></tr>
+              <tr><td>إظهار عنصر</td><td><code>widget.pack()</code></td><td>كل الـ widgets</td><td>يظهر العنصر على الشاشة</td></tr>
+              <tr><td>إبقاء البرنامج</td><td><code>window.mainloop()</code></td><td>Window</td><td>يخلي النافذة شغالة</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box info-box--tip mt-2 text-center">
+          <strong>قاعدة GDCU للامتحان</strong><br>
+          <strong>G</strong>et → اقرأ &nbsp;|&nbsp; <strong>D</strong>o → اعمل الحساب &nbsp;|&nbsp;
+          <strong>C</strong>onfig → حدّث النتيجة &nbsp;|&nbsp; <strong>U</strong>pdate → المستخدم يشوفها
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section id="programs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge badge-tkinter">برامج عملية</span>
+          <h2>6 برامج Tkinter مع محاكاة حية</h2>
+          <p>كل برنامج: كود Python + نافذة تفاعلية في المتصفح</p>
+        </div>
+
+        <!-- Program 1 -->
+        <article class="card mt-2" id="prog1">
+          <h3>برنامج 1 — Press A Button</h3>
+          <p>زرارين Java و Python — كل واحد يغيّر نص الـ Label</p>
+          <div class="grid-2 mt-1">
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>from tkinter import *
+
+top = Tk()
+top.title(string='Press A Button')
+top.geometry('400x300')
+
+def java():
+    output_label.config(text='You Pressed Java Button')
+
+def python():
+    output_label.config(text='You Pressed Python Button')
+
+B1 = Button(top, text="Java", command=java)
+B1.pack()
+
+B2 = Button(top, text="Python", command=python)
+B2.pack()
+
+output_label = Label(top)
+output_label.pack()
+
+top.mainloop()</code></pre>
+            </div>
+            <div class="demo-panel">
+              <h4>▶ جرب المحاكاة</h4>
+              <div class="gui-window" style="max-width:320px;margin:0 auto;">
+                <div class="gui-window__titlebar">
+                  <div class="gui-window__dots"><span></span><span></span><span></span></div>
+                  <span class="gui-window__title">Press A Button</span>
+                </div>
+                <div class="gui-window__body">
+                  <button class="gui-btn" id="prog1Java">Java</button>
+                  <button class="gui-btn" id="prog1Python">Python</button>
+                  <p class="gui-output" id="prog1Output"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Program 2 -->
+        <article class="card mt-2" id="prog2">
+          <h3>برنامج 2 — نموذج بيانات المستخدم</h3>
+          <p>يقرأ Name, Password, Email بـ <code>.get()</code> ويعرضهم في Label</p>
+          <div class="info-box info-box--warn">
+            <strong>تحذير تعليمي</strong>
+            في التطبيقات الحقيقية متعرضش الباسورد — ده للشرح بس!
+          </div>
+          <div class="grid-2 mt-1">
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code># مثال مبسط — الحقول E1, E2, E3
+name = E1.get()
+password = E2.get()
+email = E3.get()
+output_label.config(text=f"Name: {name}, Email: {email}")</code></pre>
+            </div>
+            <div class="demo-panel">
+              <div class="gui-window" style="max-width:340px;margin:0 auto;">
+                <div class="gui-window__body" style="align-items:stretch;">
+                  <div class="gui-row"><span>Name:</span><input class="gui-entry" id="prog2Name"></div>
+                  <div class="gui-row"><span>Password:</span><input class="gui-entry" id="prog2Pass" type="password"></div>
+                  <div class="gui-row"><span>Email:</span><input class="gui-entry" id="prog2Email"></div>
+                  <button class="gui-btn" id="prog2Submit">Submit</button>
+                  <div class="gui-output" id="prog2Output" style="text-align:right;font-size:0.8rem;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Program 3 BMI -->
+        <article class="card mt-2" id="prog3">
+          <h3>برنامج 3 — حاسبة BMI</h3>
+          <p>BMI = weight / (height × height) — استخدم <code>float(E1.get())</code></p>
+          <table class="data-table mt-1" style="font-size:0.85rem;">
+            <thead><tr><th>BMI</th><th>التصنيف</th></tr></thead>
+            <tbody>
+              <tr><td>أقل من 16</td><td>Seriously Underweight</td></tr>
+              <tr><td>16–18</td><td>Underweight</td></tr>
+              <tr><td>18–24</td><td>Normal</td></tr>
+              <tr><td>24–29</td><td>Overweight</td></tr>
+              <tr><td>29–35</td><td>Seriously Overweight</td></tr>
+              <tr><td>فوق 35</td><td>Gravely Overweight</td></tr>
+            </tbody>
+          </table>
+          <div class="demo-panel mt-1">
+            <div class="gui-window" style="max-width:300px;margin:0 auto;">
+              <div class="gui-window__body">
+                <div class="gui-row"><span>Weight (kg):</span><input class="gui-entry" id="bmiWeight" type="number" step="0.1"></div>
+                <div class="gui-row"><span>Height (m):</span><input class="gui-entry" id="bmiHeight" type="number" step="0.01"></div>
+                <button class="gui-btn" id="bmiCompute">Compute BMI</button>
+                <button class="gui-btn" id="bmiClear">Clear</button>
+                <div class="gui-output" id="bmiResult"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Program 4 Guess -->
+        <article class="card mt-2" id="prog4">
+          <h3>برنامج 4 — خمّن الرقم</h3>
+          <p><code>random.randint(0, 100)</code> — الرقم لازم يتولد <strong>مرة واحدة برة الدالة</strong></p>
+          <div class="info-box info-box--exam">
+            <strong>نصيحة امتحان:</strong> لو الرقم جوه الدالة — هيتغير كل ضغطة ومش هتقدر تكسب!
+          </div>
+          <div class="demo-panel mt-1">
+            <div class="gui-window" style="max-width:300px;margin:0 auto;">
+              <div class="gui-window__body">
+                <input class="gui-entry" id="guessInput" type="number" min="0" max="100" placeholder="0-100">
+                <button class="gui-btn" id="guessBtn">Guess</button>
+                <button class="gui-btn" id="guessReset">New Game</button>
+                <p class="gui-output" id="guessOutput"></p>
+                <p id="guessCount" style="font-size:0.8rem;color:var(--text-muted);"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Program 5 Add -->
+        <article class="card mt-2" id="prog5">
+          <h3>برنامج 5 — جمع رقمين</h3>
+          <p>محتاج <code>str(result)</code> لو هتعرض الرقم مع نص</p>
+          <div class="demo-panel mt-1">
+            <div class="gui-window" style="max-width:280px;margin:0 auto;">
+              <div class="gui-window__body">
+                <input class="gui-entry" id="addNum1" placeholder="رقم 1" type="number">
+                <input class="gui-entry" id="addNum2" placeholder="رقم 2" type="number">
+                <button class="gui-btn" id="addBtn">Add</button>
+                <button class="gui-btn" id="addClear">Clear</button>
+                <p class="gui-output" id="addResult"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Program 6 Calculator -->
+        <article class="card mt-2" id="prog6">
+          <h3>برنامج 6 — آلة حاسبة بـ Frames</h3>
+          <p>4 frames: labels يسار، entries يمين، أزرار تحت، عمليات</p>
+          <p class="mt-1"><code>E3.insert(0, result)</code> — النتيجة في Entry مش Label</p>
+          <div class="demo-panel mt-1" id="calcDemoWindow">
+            <div class="gui-window" style="max-width:380px;margin:0 auto;">
+              <div class="gui-window__body" style="padding:0.75rem;">
+                <div class="calc-layout">
+                  <div class="calc-layout__labels">
+                    <p>Number 1:</p>
+                    <p>Number 2:</p>
+                    <p>Result:</p>
+                  </div>
+                  <div class="calc-layout__entries">
+                    <input class="gui-entry" id="calcN1" style="width:100%;margin-bottom:0.35rem;">
+                    <input class="gui-entry" id="calcN2" style="width:100%;margin-bottom:0.35rem;">
+                    <input class="gui-entry" id="calcResult" readonly style="width:100%;">
+                  </div>
+                </div>
+                <div class="gui-row mt-1">
+                  <button class="gui-btn" data-calc-op="+">+</button>
+                  <button class="gui-btn" data-calc-op="-">−</button>
+                  <button class="gui-btn" data-calc-op="*">×</button>
+                  <button class="gui-btn" data-calc-op="/">÷</button>
+                </div>
+                <div class="gui-row">
+                  <button class="gui-btn" id="calcClear">Clear</button>
+                  <button class="gui-btn" id="calcExit">Exit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section id="mistakes">
+      <div class="container">
+        <div class="section-header">
+          <h2>أخطاء شائعة في Tkinter</h2>
+        </div>
+        <div class="grid-2">
+          <div class="info-box info-box--mistake">نسيان <code>mainloop()</code> — النافذة تقفل فوراً</div>
+          <div class="info-box info-box--mistake">نسيان <code>pack()</code> — العنصر مش هيظهر</div>
+          <div class="info-box info-box--mistake"><code>command=func()</code> بدل <code>command=func</code></div>
+          <div class="info-box info-box--mistake">استخدام <code>int()</code> لرقم ممكن يكون عشري — استخدم <code>float()</code></div>
+          <div class="info-box info-box--mistake"><code>config()</code> مع Entry للنتيجة — استخدم <code>insert()</code></div>
+          <div class="info-box info-box--mistake">نسيان مسح النتيجة قبل إدخال جديدة</div>
+          <div class="info-box info-box--mistake">الرقم العشوائي جوه دالة التخمين — يتغير كل مرة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PANDAS INTRO ===== -->
+    <section id="pandas-intro">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge badge-pandas">Pandas</span>
+          <h2>مقدمة Pandas</h2>
+          <p>Pandas بتشتغل مع جداول بيانات زي Excel — والـ Data Preprocessing يعني تنضيف الداتا الخام قبل التحليل أو الـ Machine Learning</p>
+        </div>
+        <div class="card">
+          <ul style="padding-right:1.25rem;">
+            <li>قراءة ملفات CSV</li>
+            <li>فحص أنواع البيانات والإحصائيات</li>
+            <li>التعامل مع القيم الناقصة (NaN)</li>
+            <li>إزالة الصفوف المكررة</li>
+            <li>حفظ الداتا النظيفة</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PANDAS SETUP ===== -->
+    <section id="pandas-setup">
+      <div class="container">
+        <div class="section-header">
+          <h2>إعداد المشروع وقراءة CSV</h2>
+        </div>
+        <div class="card mb-1">
+          <p>هيكل الفولدر:</p>
+          <pre style="direction:ltr;text-align:left;background:var(--bg-code);color:#e2e8f0;padding:1rem;border-radius:8px;margin-top:0.5rem;">project/
+├── main.py
+├── mis.csv
+└── venv/</pre>
+          <p class="mt-1">ملف CSV لازم يكون في نفس مكان <code>main.py</code></p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+          <pre><code>import pandas as pd
+df = pd.read_csv('mis.csv')
+print(df)</code></pre>
+        </div>
+        <p class="mt-1"><strong>DataFrame</strong> = جدول زي Excel في الذاكرة</p>
+      </div>
+    </section>
+
+    <!-- ===== PANDAS OPERATIONS ===== -->
+    <section id="pandas-ops">
+      <div class="container">
+        <div class="section-header">
+          <h2>عمليات Pandas الأساسية</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>A) أنواع البيانات</h4>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>print(df.dtypes)</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h4>B) إحصائيات</h4>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>print(df.describe())</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h4>C) DataFrame من Dictionary</h4>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>data = {"age": [20, 30, 40], "salary": [3000, 5000, 10000]}
+df = pd.DataFrame(data)</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h4>D) DataFrame من List of Lists</h4>
+            <div class="code-block">
+              <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+              <pre><code>data = [['20',3000], ['30',5000], ['40',10000]]
+df = pd.DataFrame(data, columns=['age','salary'])</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MISSING VALUES ===== -->
+    <section id="pandas-missing">
+      <div class="container">
+        <div class="section-header">
+          <h2>Missing Values — القيم الناقصة</h2>
+          <p>NaN = قيمة ناقصة — ممكن تخرب التحليل</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+          <pre><code>print(df.isna().sum())
+df = df.dropna()</code></pre>
+        </div>
+        <p class="mt-1"><code>dropna()</code> بتمسح الصفوف اللي فيها قيم ناقصة</p>
+        <div class="grid-2 mt-2">
+          <div>
+            <h4>قبل dropna ❌</h4>
+            <div class="pandas-table-wrap">
+              <table class="pandas-table">
+                <thead><tr><th>Name</th><th>Degree</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Ahmed</td><td class="missing">NaN</td><td>85</td></tr>
+                  <tr><td>Sara</td><td>90</td><td class="missing">NaN</td></tr>
+                  <tr><td>Ali</td><td>88</td><td>92</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4>بعد dropna ✅</h4>
+            <div class="pandas-table-wrap">
+              <table class="pandas-table">
+                <thead><tr><th>Name</th><th>Degree</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Ali</td><td>88</td><td>92</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DUPLICATES ===== -->
+    <section id="pandas-dup">
+      <div class="container">
+        <div class="section-header">
+          <h2>Duplicates — الصفوف المكررة</h2>
+        </div>
+        <div class="code-block">
+          <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+          <pre><code>print(df.duplicated())
+df.drop_duplicates(inplace=True)</code></pre>
+        </div>
+        <p class="mt-1"><code>inplace=True</code> — يعدّل نفس الـ DataFrame مباشرة من غير ما تعمل نسخة جديدة</p>
+      </div>
+    </section>
+
+    <!-- ===== SEABORN ===== -->
+    <section id="pandas-seaborn">
+      <div class="container">
+        <div class="section-header">
+          <h2>Seaborn Dataset + حفظ CSV</h2>
+        </div>
+        <div class="code-block">
+          <div class="code-block__header"><span class="code-block__lang">Python</span><button class="btn-copy">نسخ</button></div>
+          <pre><code>import seaborn as sns
+data = sns.load_dataset("iris")
+print(data.head(15))
+data.to_csv('iris_data.csv', index=False)</code></pre>
+        </div>
+        <p class="mt-1"><code>index=False</code> — متاحفظش أرقام الصفوف في الملف</p>
+      </div>
+    </section>
+
+    <!-- ===== CHEAT SHEETS ===== -->
+    <section id="cheatsheet">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Cheat Sheet</h2>
+        </div>
+        <div class="tabs" data-panels="cheat">
+          <button class="tab-btn active" type="button">Tkinter</button>
+          <button class="tab-btn" type="button">Pandas</button>
+        </div>
+        <div class="tab-panel active" data-tab-group="cheat">
+          <div class="cheat-grid">
+            <div class="cheat-item">Tk()</div>
+            <div class="cheat-item">.title()</div>
+            <div class="cheat-item">.geometry()</div>
+            <div class="cheat-item">Label()</div>
+            <div class="cheat-item">Entry()</div>
+            <div class="cheat-item">Button()</div>
+            <div class="cheat-item">Radiobutton()</div>
+            <div class="cheat-item">Checkbutton()</div>
+            <div class="cheat-item">Frame()</div>
+            <div class="cheat-item">.pack()</div>
+            <div class="cheat-item">.get()</div>
+            <div class="cheat-item">.config()</div>
+            <div class="cheat-item">.delete()</div>
+            <div class="cheat-item">.insert()</div>
+            <div class="cheat-item">.mainloop()</div>
+            <div class="cheat-item">PhotoImage()</div>
+            <div class="cheat-item">showinfo()</div>
+            <div class="cheat-item">random.randint()</div>
+          </div>
+        </div>
+        <div class="tab-panel" data-tab-group="cheat">
+          <div class="cheat-grid">
+            <div class="cheat-item">pd.read_csv()</div>
+            <div class="cheat-item">print(df)</div>
+            <div class="cheat-item">df.dtypes</div>
+            <div class="cheat-item">df.describe()</div>
+            <div class="cheat-item">df.isna().sum()</div>
+            <div class="cheat-item">df.dropna()</div>
+            <div class="cheat-item">df.duplicated()</div>
+            <div class="cheat-item">df.drop_duplicates(inplace=True)</div>
+            <div class="cheat-item">df.head(N)</div>
+            <div class="cheat-item">df.to_csv('file.csv', index=False)</div>
+            <div class="cheat-item">sns.load_dataset("iris")</div>
+            <div class="cheat-item">pd.DataFrame(data)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <section id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <h2>اختبار تفاعلي — 17 سؤال</h2>
+          <p>اختبر فهمك لـ Tkinter و Pandas</p>
+        </div>
+        <div class="quiz-container" id="quizContainer">
+          <div class="quiz-progress"><div class="quiz-progress__bar" id="quizProgressBar"></div></div>
+          <div class="quiz-question-wrap">
+            <div class="quiz-question active" id="quizQuestion"></div>
+            <ul class="quiz-options" id="quizOptions"></ul>
+            <button class="btn btn-primary" id="quizNext" type="button">التالي</button>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <p>نتيجتك</p>
+            <div class="quiz-score" id="quizScore">0 / 17</div>
+            <p id="quizMessage"></p>
+            <button class="btn btn-outline mt-1" id="quizRestart" type="button">إعادة الاختبار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="author-credit author-credit--end">Made By Alfred Ramzy (Alfredo)</p>
+
+  <nav class="lecture-footer-nav" aria-label="تنقل بين المحاضرات">
+    <a href="lecture-2-oop-advanced.html" class="btn-lecture btn-lecture--outline">→ المحاضرة السابقة</a>
+    <a href="index.html" class="btn-lecture btn-lecture--primary">🏠 العودة للرئيسية</a>
+    <span class="btn-lecture btn-lecture--outline btn-lecture--disabled">المحاضرة التالية ←</span>
+  </nav>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Python Tkinter + Pandas — المحاضرة 3 | <a href="index.html">Python Programming Study Hub</a></p>
+      <p class="author-credit author-credit--footer">Made By Alfred Ramzy (Alfredo)</p>
+    </div>
+  </footer>
+
+  <div class="credit-badge" aria-hidden="true">Made By Alfred Ramzy (Alfredo)</div>
+
+  <script src="main.js"></script>
+  <script src="lecture-3.js"></script>
+</body>
+</html>

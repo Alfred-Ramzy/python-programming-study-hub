@@ -1,0 +1,1050 @@
+<!-- Made By Alfred Ramzy (Alfredo) -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymorphism · Encapsulation · Inheritance | Alfred Ramzy (Alfredo)</title>
+  <meta name="author" content="Alfred Ramzy (Alfredo)">
+  <link rel="stylesheet" href="global.css">
+  <style>
+    /* Made By Alfred Ramzy (Alfredo) */
+    /* ========== THEME ========== */
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f8;
+      --text: #1a1f36;
+      --muted: #5c6478;
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --poly: #8b5cf6;
+      --encap: #0d9488;
+      --inherit: #ea580c;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --nav-h: 58px;
+      --font: 16px;
+      --code-bg: #1e1e2e;
+      --code-text: #e2e8f0;
+      --hero-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #0d9488 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #0c0f1a;
+      --surface: #151929;
+      --surface-2: #1c2235;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #2a3348;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --code-bg: #0d1117;
+    }
+    [data-teacher="true"] { --font: 20px; }
+    [data-teacher="true"] .teacher-hide { display: none !important; }
+    [data-teacher="true"] pre { max-height: 6em; overflow: hidden; }
+    [data-teacher="true"] .section { padding: 2.2rem 1.5rem; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body {
+      font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+      font-size: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--hero-grad); z-index: 10001; transition: width 0.08s; }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed; top: 4px; right: 0; left: 0; z-index: 10000;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1rem;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .nav-brand { font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+    .nav-links {
+      display: flex; gap: 0.15rem; overflow-x: auto; max-width: 50vw;
+      scrollbar-width: none; flex: 1; justify-content: center; margin: 0 0.5rem;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      padding: 0.3rem 0.55rem; font-size: 0.72rem; text-decoration: none;
+      color: var(--muted); border-radius: 8px; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--primary); color: #fff; }
+    .nav-btns { display: flex; gap: 0.4rem; }
+    .btn-icon {
+      width: 38px; height: 38px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface); cursor: pointer;
+      font-size: 1rem; transition: transform 0.15s;
+    }
+    .btn-icon:hover { transform: scale(1.06); }
+    .btn-teacher {
+      padding: 0.35rem 0.65rem; font-size: 0.72rem; border-radius: 10px;
+      border: 1px solid var(--primary); background: transparent; color: var(--primary);
+      cursor: pointer; font-weight: 600;
+    }
+    .btn-teacher.active { background: var(--primary); color: #fff; }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh; padding: calc(var(--nav-h) + 2rem) 1.5rem 3rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; background: var(--hero-grad); color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.12), transparent 50%);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero .sub { font-size: clamp(1rem, 2.5vw, 1.25rem); opacity: 0.95; margin: 0.75rem 0 2rem; max-width: 520px; }
+    .hero-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; width: 100%; max-width: 900px; margin-bottom: 2rem;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: var(--radius);
+      padding: 1.25rem; text-align: center;
+    }
+    .hero-card .en { font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 0.35rem; }
+    .hero-card .ar { font-size: 0.95rem; opacity: 0.92; }
+    .hero-card.poly { border-top: 4px solid #c4b5fd; }
+    .hero-card.encap { border-top: 4px solid #5eead4; }
+    .hero-card.inherit { border-top: 4px solid #fdba74; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .btn {
+      padding: 0.75rem 1.5rem; border-radius: 12px; font-weight: 600; font-size: 1rem;
+      cursor: pointer; border: none; text-decoration: none; display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #fff; color: var(--primary); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.8); }
+
+    /* ========== SECTIONS ========== */
+    main { max-width: 920px; margin: 0 auto; padding: 0 1rem 4rem; }
+    .section {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 2rem 1.5rem; margin-top: 2rem;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .section.poly { border-right: 5px solid var(--poly); }
+    .section.encap { border-right: 5px solid var(--encap); }
+    .section.inherit { border-right: 5px solid var(--inherit); }
+    .section.quiz-sec { border-right: 5px solid var(--primary); }
+    .section h2 {
+      font-size: clamp(1.25rem, 3vw, 1.6rem); margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 6px;
+      font-weight: 700; text-transform: uppercase;
+    }
+    .badge-poly { background: #ede9fe; color: var(--poly); }
+    .badge-encap { background: #ccfbf1; color: var(--encap); }
+    .badge-inherit { background: #ffedd5; color: var(--inherit); }
+    [data-theme="dark"] .badge-poly { background: #3b2d5c; }
+    [data-theme="dark"] .badge-encap { background: #134e4a; }
+    [data-theme="dark"] .badge-inherit { background: #7c2d12; }
+    .section p, .section li { color: var(--muted); margin-bottom: 0.75rem; }
+    .section p.lead { color: var(--text); font-size: 1.05em; font-weight: 500; }
+    .highlight-box {
+      background: var(--surface-2); border-radius: 10px; padding: 1rem 1.15rem;
+      margin: 1rem 0; border-right: 4px solid var(--primary);
+    }
+    .warn-box {
+      background: #fef3c7; border-right: 4px solid var(--warning);
+      padding: 1rem; border-radius: 10px; margin: 1rem 0; color: #92400e;
+    }
+    [data-theme="dark"] .warn-box { background: #422006; color: #fcd34d; }
+    .bad { color: var(--danger); font-weight: 600; }
+    .good { color: var(--success); font-weight: 600; }
+
+    /* ========== CODE ========== */
+    .code-wrap { position: relative; margin: 1rem 0; }
+    .code-wrap pre {
+      background: var(--code-bg); color: var(--code-text);
+      padding: 1rem 1rem 1rem 2.5rem; border-radius: 10px;
+      overflow-x: auto; font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.88em; line-height: 1.55; direction: ltr; text-align: left;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; left: 8px;
+      padding: 0.3rem 0.6rem; font-size: 0.72rem; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+      color: #fff; cursor: pointer;
+    }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); }
+
+    /* ========== DIAGRAMS ========== */
+    .diagram {
+      background: var(--surface-2); border-radius: 12px; padding: 1.25rem;
+      margin: 1.25rem 0; overflow-x: auto;
+    }
+    .diagram-title { font-weight: 700; text-align: center; margin-bottom: 1rem; color: var(--text); font-size: 0.9rem; }
+
+    /* len() diagram */
+    .len-flow {
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    }
+    .len-center {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--poly); color: #fff; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 1.2rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0.5); } 50% { box-shadow: 0 0 0 12px rgba(139,92,246,0); } }
+    .len-branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; width: 100%; }
+    .len-branch {
+      flex: 1; min-width: 140px; max-width: 200px; text-align: center;
+      padding: 0.75rem; border-radius: 10px; border: 2px dashed var(--border);
+      animation: fadeUp 0.6s ease backwards;
+    }
+    .len-branch:nth-child(1) { animation-delay: 0.1s; border-color: #60a5fa; }
+    .len-branch:nth-child(2) { animation-delay: 0.25s; border-color: #34d399; }
+    .len-branch:nth-child(3) { animation-delay: 0.4s; border-color: #f472b6; }
+    .len-branch .type { font-weight: 700; font-size: 0.85rem; }
+    .len-branch .out { font-family: monospace; color: var(--primary); margin-top: 0.35rem; }
+    .len-arrows { display: flex; justify-content: center; gap: 2rem; color: var(--muted); font-size: 1.2rem; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Like button analogy */
+    .like-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .like-app {
+      width: 100px; padding: 1rem; border-radius: 12px; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .like-btn {
+      width: 48px; height: 48px; border-radius: 50%; margin: 0.5rem auto;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .like-btn:hover { transform: scale(1.15); }
+    .like-app.tt .like-btn { background: #fe2c55; color: #fff; }
+    .like-app.ig .like-btn { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743); color: #fff; }
+    .like-app.fb .like-btn { background: #1877f2; color: #fff; }
+
+    /* capital() dispatch */
+    .dispatch-flow { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .dispatch-call {
+      font-family: monospace; background: var(--poly); color: #fff;
+      padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600;
+    }
+    .dispatch-split { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+    .dispatch-box {
+      padding: 0.75rem 1.25rem; border-radius: 10px; border: 2px solid;
+      animation: fadeUp 0.5s ease backwards;
+    }
+    .dispatch-box.india { border-color: #f59e0b; }
+    .dispatch-box.usa { border-color: #3b82f6; }
+
+    /* override tree */
+    .tree { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+    .tree-node {
+      padding: 0.5rem 1.25rem; border-radius: 8px; font-family: monospace;
+      font-weight: 600; font-size: 0.9rem;
+    }
+    .tree-node.parent { background: var(--poly); color: #fff; }
+    .tree-node.child { background: var(--surface); border: 2px solid var(--poly); }
+    .tree-arrow { color: var(--muted); font-size: 1.25rem; line-height: 1; }
+    .tree-children { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+
+    /* ATM encapsulation */
+    .atm-flow {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .atm-box {
+      padding: 0.6rem 1rem; border-radius: 10px; text-align: center; font-size: 0.85rem;
+    }
+    .atm-user { background: #dbeafe; color: #1e40af; }
+    .atm-public { background: #d1fae5; color: #065f46; }
+    .atm-private {
+      background: #1e1e2e; color: #f87171; border: 2px dashed #f87171;
+      padding: 1rem 1.5rem; position: relative;
+    }
+    .atm-private::before { content: '🔒'; position: absolute; top: -8px; right: 8px; }
+    .atm-arrow { font-size: 1.2rem; color: var(--muted); }
+
+    /* inheritance tree */
+    .inherit-tree .tree-node.parent { background: var(--inherit); }
+    .inherit-tree .tree-node.child { border-color: var(--inherit); }
+
+    /* super flow */
+    .super-steps { display: flex; flex-direction: column; gap: 0; align-items: stretch; max-width: 400px; margin: 0 auto; }
+    .super-step {
+      padding: 0.75rem 1rem; border-radius: 10px; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      animation: fadeUp 0.4s ease backwards;
+    }
+    .super-step:nth-child(1) { animation-delay: 0.05s; }
+    .super-step:nth-child(3) { animation-delay: 0.2s; border-color: var(--inherit); }
+    .super-step:nth-child(5) { animation-delay: 0.35s; background: #ffedd5; }
+    [data-theme="dark"] .super-step:nth-child(5) { background: #431407; }
+    .super-arrow { text-align: center; color: var(--inherit); font-size: 1.1rem; padding: 0.2rem; }
+
+    /* ========== TABLE ========== */
+    .data-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: right;
+    }
+    .data-table th { background: var(--surface-2); color: var(--text); }
+    .data-table code { direction: ltr; display: inline-block; }
+
+    /* ========== DEMO ========== */
+    .demo-box {
+      background: var(--surface-2); border-radius: 12px; padding: 1.25rem; margin: 1rem 0;
+    }
+    .demo-box input {
+      padding: 0.6rem 0.85rem; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 1rem; width: 100%; max-width: 200px; background: var(--surface); color: var(--text);
+    }
+    .demo-result {
+      margin-top: 0.75rem; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600;
+    }
+    .demo-result.ok { background: #dcfce7; color: #166534; }
+    .demo-result.err { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .demo-result.ok { background: #14532d; color: #86efac; }
+    [data-theme="dark"] .demo-result.err { background: #7f1d1d; color: #fca5a5; }
+
+    /* ========== CHEAT SHEET ========== */
+    .cheat-wrap { overflow-x: auto; }
+    .cheat-table { min-width: 600px; }
+    .cheat-table td:first-child { font-weight: 700; color: var(--primary); }
+
+    /* ========== QUIZ ========== */
+    .quiz-q {
+      background: var(--surface-2); border-radius: 12px; padding: 1.15rem;
+      margin-bottom: 1rem; border: 1px solid var(--border);
+    }
+    .quiz-q.answered-correct { border-color: var(--success); }
+    .quiz-q.answered-wrong { border-color: var(--danger); }
+    .quiz-q h4 { color: var(--text); margin-bottom: 0.75rem; font-size: 1rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.4rem; }
+    .quiz-opt {
+      padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); cursor: pointer; text-align: right;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .quiz-opt:hover:not(.disabled) { border-color: var(--primary); }
+    .quiz-opt.correct { background: #dcfce7; border-color: var(--success); }
+    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); }
+    .quiz-opt.disabled { cursor: default; opacity: 0.85; }
+    .quiz-feedback { margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+    .quiz-score-box {
+      text-align: center; padding: 1.5rem; border-radius: 12px;
+      background: var(--hero-grad); color: #fff; margin-top: 1.5rem; display: none;
+    }
+    .quiz-score-box.show { display: block; animation: fadeUp 0.4s ease; }
+    .quiz-score-box .score-num { font-size: 2.5rem; font-weight: 800; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="has-course-nav has-credit-badge">
+  <div id="progress" aria-hidden="true"></div>
+
+  <nav class="course-nav" aria-label="تنقل المحاضرات">
+    <div class="course-nav__inner">
+      <a href="index.html" class="course-nav__link course-nav__home">🏠 الرئيسية</a>
+      <span class="course-nav__label">المحاضرة <span>2</span> من 3 — PEI</span>
+      <a href="lecture-1-oop.html" class="course-nav__link">← السابق</a>
+      <a href="lecture-3-tkinter-pandas.html" class="course-nav__link">التالي →</a>
+    </div>
+  </nav>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <span class="nav-brand">OOP · PEI</span>
+    <span class="author-credit author-credit--header">Made By Alfred Ramzy (Alfredo)</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero">البداية</a>
+      <a href="#poly-len">Polymorphism</a>
+      <a href="#poly-no-inherit">بدون وراثة</a>
+      <a href="#poly-override">Override</a>
+      <a href="#encap">Encapsulation</a>
+      <a href="#access">Modifiers</a>
+      <a href="#mangling">Mangling</a>
+      <a href="#getters">Getter/Setter</a>
+      <a href="#inherit">Inheritance</a>
+      <a href="#super">super()</a>
+      <a href="#cheat">ملخص</a>
+      <a href="#quiz">اختبار</a>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-teacher" id="teacherBtn" type="button" title="وضع المعلّم">👨‍🏫 معلّم</button>
+      <button class="btn-icon" id="themeBtn" type="button" title="وضع ليلي/نهاري" aria-label="تبديل الثيم">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="hero">
+    <h1>Polymorphism · Encapsulation · Inheritance</h1>
+    <p class="author-credit author-credit--hero">Made By Alfred Ramzy (Alfredo)</p>
+    <p class="sub">شرح سريع وبصري لأهم 3 مفاهيم في OOP Python</p>
+    <div class="hero-cards">
+      <div class="hero-card poly">
+        <span class="en">Polymorphism</span>
+        <span class="ar">نفس الاسم، سلوك مختلف</span>
+      </div>
+      <div class="hero-card encap">
+        <span class="en">Encapsulation</span>
+        <span class="ar">بيانات مقفولة وبوابات آمنة</span>
+      </div>
+      <div class="hero-card inherit">
+        <span class="en">Inheritance</span>
+        <span class="ar">ابن يرث من أب ويضيف عليه</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#poly-len">ابدأ الدرس</a>
+      <a class="btn btn-outline" href="#cheat">ملخص الامتحان</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== 2. POLYMORPHISM len() ========== -->
+    <section class="section poly" id="poly-len">
+      <h2><span class="badge badge-poly">1</span> Polymorphism — تعدد الأشكال</h2>
+      <p class="lead">Polymorphism يعني نفس الفنكشن أو الميثود تشتغل بأشكال مختلفة حسب نوع الحاجة اللي بتتعامل معاها.</p>
+
+      <div class="diagram teacher-hide">
+        <p class="diagram-title">تشبيه: زرار Like على TikTok / Instagram / Facebook — نفس الاسم، كل منصة بتتعامل بطريقتها</p>
+        <div class="like-row">
+          <div class="like-app tt"><div>🎵 TikTok</div><div class="like-btn" title="قلوب + عداد">❤️</div><small>فيديو + trending</small></div>
+          <div class="like-app ig"><div>📷 Instagram</div><div class="like-btn">❤️</div><small>post + notification</small></div>
+          <div class="like-app fb"><div>👍 Facebook</div><div class="like-btn">👍</div><small>reactions متعددة</small></div>
+        </div>
+      </div>
+
+      <p>مثال حقيقي في Python: دالة <code>len()</code> — نفس الاسم، نتيجة مختلفة:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>print(len("Program"))
+print(len(["Python", "Java", "C"]))
+print(len({"Name": "John", "Address": "Nepal"}))</code></pre>
+      </div>
+      <ul>
+        <li>مع <strong>string</strong> → تعد <strong>الحروف</strong> (7)</li>
+        <li>مع <strong>list</strong> → تعد <strong>العناصر</strong> (3)</li>
+        <li>مع <strong>dict</strong> → تعد <strong>keys</strong> (2)</li>
+      </ul>
+
+      <div class="diagram">
+        <p class="diagram-title">مخطط متحرك: len() في الوسط → أنواع مختلفة → مخرجات مختلفة</p>
+        <div class="len-flow">
+          <div class="len-center">len()</div>
+          <div class="len-arrows">↓ &nbsp; ↓ &nbsp; ↓</div>
+          <div class="len-branches">
+            <div class="len-branch">
+              <div class="type">string</div>
+              <div>"Program"</div>
+              <div class="out">→ 7</div>
+            </div>
+            <div class="len-branch">
+              <div class="type">list</div>
+              <div>3 عناصر</div>
+              <div class="out">→ 3</div>
+            </div>
+            <div class="len-branch">
+              <div class="type">dict</div>
+              <div>2 keys</div>
+              <div class="out">→ 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. POLYMORPHISM WITHOUT INHERITANCE ========== -->
+    <section class="section poly" id="poly-no-inherit">
+      <h2><span class="badge badge-poly">2</span> Polymorphism من غير وراثة</h2>
+      <p class="lead">مش لازم يكون في وراثة عشان يحصل Polymorphism. كفاية يكون عندك objects مختلفة عندها <strong>نفس اسم method</strong>.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class India:
+    def capital(self):
+        print("New Delhi")
+
+class USA:
+    def capital(self):
+        print("Washington")
+
+for country in (India(), USA()):
+    country.capital()</code></pre>
+      </div>
+      <div class="diagram">
+        <p class="diagram-title">country.capital() → يستدعي النسخة الصح حسب نوع الـ object</p>
+        <div class="dispatch-flow">
+          <div class="dispatch-call">country.capital()</div>
+          <div class="dispatch-split">
+            <div class="dispatch-box india">India() → New Delhi</div>
+            <div class="dispatch-box usa">USA() → Washington</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. POLYMORPHISM WITH INHERITANCE ========== -->
+    <section class="section poly" id="poly-override">
+      <h2><span class="badge badge-poly">3</span> Polymorphism مع الوراثة — Override</h2>
+      <p class="lead">الأب يعمل method عامة، والابن يعمل <strong>override</strong> بنسخته الخاصة.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Shape:
+    def area(self):
+        pass
+
+class Square(Shape):
+    def area(self):
+        return self.length ** 2
+
+class Circle(Shape):
+    def area(self):
+        return 3.14 * self.radius ** 2</code></pre>
+      </div>
+      <div class="diagram">
+        <div class="tree">
+          <div class="tree-node parent">Shape.area()</div>
+          <div class="tree-arrow">↓</div>
+          <div class="tree-children">
+            <div class="tree-node child">Square.area()</div>
+            <div class="tree-node child">Circle.area()</div>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>Override:</strong> لو الابن كتب method بنفس اسم الأب، نسخة الابن <strong>تغطي</strong> نسخة الأب.
+      </div>
+    </section>
+
+    <!-- ========== 5. ENCAPSULATION ========== -->
+    <section class="section encap" id="encap">
+      <h2><span class="badge badge-encap">4</span> Encapsulation — التغليف</h2>
+      <p class="lead">Encapsulation يعني البيانات الحساسة <strong>متتغيرش مباشرة</strong>. لازم نعدي من method تتحكم في التعديل.</p>
+      <div class="diagram teacher-hide">
+        <p class="diagram-title">تشبيه ATM: تسحب وتودع وتشوف الرصيد — لكن مش بتدخل جوه نظام البنك بإيدك</p>
+        <div class="atm-flow">
+          <div class="atm-box atm-user">👤 المستخدم</div>
+          <span class="atm-arrow">→</span>
+          <div class="atm-box atm-public">أزرار عامة<br>سحب · إيداع · رصيد</div>
+          <span class="atm-arrow">→</span>
+          <div class="atm-box atm-private">بيانات خاصة<br>مقفولة جوه الكلاس</div>
+        </div>
+      </div>
+      <p><span class="bad">❌ سيء:</span></p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>employee.salary = -5000  # ممكن يبوّظ الداتا!</code></pre>
+      </div>
+      <p><span class="good">✅ صح:</span></p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>employee.set_salary(5000)  # method تتحقق قبل التعديل</code></pre>
+      </div>
+    </section>
+
+    <!-- ========== 6. ACCESS MODIFIERS ========== -->
+    <section class="section encap" id="access">
+      <h2><span class="badge badge-encap">5</span> مستويات الوصول (Access Modifiers)</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>النوع</th><th>الصيغة</th><th>المعنى</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Public</td><td><code>self.name</code></td><td>متاح من أي مكان</td></tr>
+          <tr><td>Protected</td><td><code>self._project</code></td><td>المفروض للكلاس والأبناء فقط — Python مش بيمنعك بالقوة</td></tr>
+          <tr><td>Private</td><td><code>self.__salary</code></td><td>مقفول جوه الكلاس — الوصول المباشر يطلع Error</td></tr>
+        </tbody>
+      </table>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.__salary = salary
+
+    def show(self):
+        print(self.__salary)</code></pre>
+      </div>
+      <div class="warn-box">
+        ⚠️ Private في Python بيتحمي بـ <strong>name mangling</strong>، مش حماية مطلقة زي Java/C++.
+      </div>
+    </section>
+
+    <!-- ========== 7. NAME MANGLING ========== -->
+    <section class="section encap" id="mangling">
+      <h2><span class="badge badge-encap">6</span> Name Mangling</h2>
+      <p class="lead">لو كتبت <code>self.__salary</code>، Python داخليًا بيغير الاسم إلى:</p>
+      <p style="text-align:center; font-family:monospace; font-size:1.1em; color:var(--encap); direction:ltr;">_Employee__salary</p>
+      <div class="code-wrap teacher-hide">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>print(emp._Employee__salary)  # ينفع تقنيًا — بس مش recommended</code></pre>
+      </div>
+      <div class="warn-box">
+        استخدم <strong>getter</strong> أو public method أفضل من كسر التغليف.
+      </div>
+    </section>
+
+    <!-- ========== 8. GETTERS SETTERS ========== -->
+    <section class="section encap" id="getters">
+      <h2><span class="badge badge-encap">7</span> Getter و Setter</h2>
+      <p><strong>Getter</strong> = يقرأ private data &nbsp;|&nbsp; <strong>Setter</strong> = يغير private data <strong>بقواعد</strong></p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Student:
+    def __init__(self, name, roll_no):
+        self.name = name
+        self.__roll_no = roll_no
+
+    def get_roll_no(self):
+        return self.__roll_no
+
+    def set_roll_no(self, number):
+        if number > 50:
+            print("Invalid roll no")
+        else:
+            self.__roll_no = number</code></pre>
+      </div>
+      <div class="demo-box">
+        <p><strong>تجربة تفاعلية:</strong> جرّب set_roll_no</p>
+        <label for="rollInput">رقم الجلوس:</label><br><br>
+        <input type="number" id="rollInput" value="12" min="0" max="99">
+        <button class="btn btn-primary" id="setRollBtn" type="button" style="margin-right:0.5rem;">Set Roll Number</button>
+        <p id="currentRoll" style="margin-top:0.5rem;">القيمة الحالية: <strong>12</strong></p>
+        <div id="rollResult" class="demo-result" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ========== 9. INHERITANCE ========== -->
+    <section class="section inherit" id="inherit">
+      <h2><span class="badge badge-inherit">8</span> Inheritance — الوراثة</h2>
+      <p class="lead">Inheritance يعني كلاس ابن يتبني على كلاس أب — ياخد المشترك ويضيف الخاص بتاعه.</p>
+      <div class="diagram teacher-hide">
+        <p class="diagram-title">تشبيه: FastFood (أب) — KFC و McDonald's (أبناء)</p>
+        <div class="highlight-box" style="margin-bottom:1rem;">
+          <strong>FastFood:</strong> name, menu, location, takeOrder()<br>
+          <strong>KFC:</strong> يرث الأساسيات + fryChicken()<br>
+          <strong>McDonald's:</strong> يرث الأساسيات + makeBigMac()
+        </div>
+        <div class="tree inherit-tree">
+          <div class="tree-node parent">FastFood</div>
+          <div class="tree-arrow">↓</div>
+          <div class="tree-children">
+            <div class="tree-node child">KFC</div>
+            <div class="tree-node child">McDonald's</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 10. PARENT CHILD SYNTAX ========== -->
+    <section class="section inherit" id="syntax">
+      <h2><span class="badge badge-inherit">9</span> صيغة الأب والابن</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Person:
+    def __init__(self, fname, lname):
+        self.firstname = fname
+        self.lastname = lname
+
+    def printname(self):
+        print(self.firstname, self.lastname)
+
+class Student(Person):
+    pass
+
+x = Student("Mike", "Olsen")
+x.printname()</code></pre>
+      </div>
+      <div class="highlight-box">
+        <code>pass</code> معناها: الكلاس الابن موجود ووارث كل حاجة، بس مش مزود حاجة جديدة دلوقتي.
+      </div>
+    </section>
+
+    <!-- ========== 11. CHILD __init__ WARNING ========== -->
+    <section class="section inherit" id="init-warning">
+      <h2><span class="badge badge-inherit">10</span> ⚠️ تحذير مهم: __init__ الابن</h2>
+      <p class="lead">لو الابن كتب <code>__init__</code> خاص بيه، <strong>مش هيشغل __init__ بتاع الأب تلقائيًا</strong>. لازم تنادي الأب بنفسك.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class A:
+    def __init__(self):
+        self.name = "Rahul"
+
+class B(A):
+    def __init__(self):
+        self.roll = 23
+
+obj = B()
+print(obj.name)  # Error — AttributeError</code></pre>
+      </div>
+      <p><code>name</code> مش موجودة لأننا <strong>مشغّلناش constructor الأب</strong>.</p>
+    </section>
+
+    <!-- ========== 12. super() ========== -->
+    <section class="section inherit" id="super">
+      <h2><span class="badge badge-inherit">11</span> super()</h2>
+      <p class="lead"><code>super()</code> = شغّل constructor أو methods بتاعة الأب من غير ما تكتب اسم الأب.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Student(Person):
+    def __init__(self, fname, lname, year):
+        super().__init__(fname, lname)
+        self.graduationyear = year</code></pre>
+      </div>
+      <ul>
+        <li><code>super().__init__</code> يشغّل بيانات الأب</li>
+        <li><code>self.graduationyear</code> إضافة خاصة بالابن</li>
+      </ul>
+      <div class="diagram">
+        <div class="super-steps">
+          <div class="super-step">إنشاء Student object</div>
+          <div class="super-arrow">↓</div>
+          <div class="super-step">super().__init__ يشغّل Person setup</div>
+          <div class="super-arrow">↓</div>
+          <div class="super-step">Student يضيف graduationyear</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 13. CHILD ADDS ========== -->
+    <section class="section inherit" id="child-adds">
+      <h2><span class="badge badge-inherit">12</span> الابن يضيف attributes و methods</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">نسخ</button>
+        <pre><code>class Student(Person):
+    def __init__(self, fname, lname, year):
+        super().__init__(fname, lname)
+        self.graduationyear = year
+
+    def welcome(self):
+        print("Welcome", self.firstname, self.lastname,
+              "to", self.graduationyear)</code></pre>
+      </div>
+      <p>الابن يقدر ياخد المشترك من الأب ويضيف حاجات خاصة بيه.</p>
+    </section>
+
+    <!-- ========== 14. OVERRIDE WARNING ========== -->
+    <section class="section inherit" id="override-connect">
+      <h2><span class="badge badge-inherit">13</span> Override وربطه بـ Polymorphism</h2>
+      <p class="lead">لو الابن عمل method بنفس اسم method في الأب، نسخة الابن <strong>تستبدل</strong> نسخة الأب.</p>
+      <div class="diagram">
+        <div class="tree inherit-tree">
+          <div class="tree-node parent">Parent.display()</div>
+          <div class="tree-arrow">↓ overridden by</div>
+          <div class="tree-node child">Child.display()</div>
+        </div>
+      </div>
+      <p>ده نفس فكرة <strong>Polymorphism</strong>: نفس الاسم، سلوك مختلف حسب الكلاس.</p>
+    </section>
+
+    <!-- ========== 15. CHEAT SHEET ========== -->
+    <section class="section" id="cheat">
+      <h2>📋 ملخص الامتحان السريع</h2>
+      <div class="cheat-wrap">
+        <table class="data-table cheat-table">
+          <thead>
+            <tr><th>المفهوم</th><th>المعنى</th><th>Syntax مهم</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Polymorphism</td><td>نفس الاسم، سلوك مختلف</td><td><code>def area()</code> في كلاسات كتير</td></tr>
+            <tr><td>Encapsulation</td><td>بيانات مقفولة وبوابات methods</td><td><code>self.__var</code></td></tr>
+            <tr><td>Public</td><td>متاح من أي مكان</td><td><code>self.name</code></td></tr>
+            <tr><td>Protected</td><td>للكلاس والأبناء بالاتفاق</td><td><code>self._name</code></td></tr>
+            <tr><td>Private</td><td>داخل الكلاس فقط</td><td><code>self.__name</code></td></tr>
+            <tr><td>Getter</td><td>قراءة private data</td><td><code>get_x()</code></td></tr>
+            <tr><td>Setter</td><td>تعديل private data</td><td><code>set_x()</code></td></tr>
+            <tr><td>Inheritance</td><td>ابن يرث من أب</td><td><code>class Child(Parent):</code></td></tr>
+            <tr><td>super()</td><td>تشغيل constructor الأب</td><td><code>super().__init__()</code></td></tr>
+            <tr><td>Override</td><td>الابن يغطي method الأب</td><td>نفس اسم الـ method</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 16. QUIZ ========== -->
+    <section class="section quiz-sec" id="quiz">
+      <h2>🎯 اختبار تفاعلي (10 أسئلة)</h2>
+      <p>اختر إجابة واحدة — هتشوف التصحيح فورًا. في الآخر هتظهر درجتك.</p>
+      <div id="quizContainer"></div>
+      <div class="quiz-score-box" id="quizScoreBox">
+        <p>نتيجتك</p>
+        <div class="score-num" id="scoreNum">0/10</div>
+        <p id="scoreMsg"></p>
+        <button class="btn btn-primary" type="button" id="retryQuiz" style="margin-top:1rem;">إعادة الاختبار</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="author-credit author-credit--end">Made By Alfred Ramzy (Alfredo)</p>
+
+  <nav class="lecture-footer-nav" aria-label="تنقل بين المحاضرات">
+    <a href="lecture-1-oop.html" class="btn-lecture btn-lecture--outline">→ المحاضرة السابقة</a>
+    <a href="index.html" class="btn-lecture btn-lecture--primary">🏠 العودة للرئيسية</a>
+    <a href="lecture-3-tkinter-pandas.html" class="btn-lecture btn-lecture--outline">المحاضرة التالية ←</a>
+  </nav>
+
+  <footer>
+    Polymorphism · Encapsulation · Inheritance — المحاضرة 2 | <a href="index.html">Python Programming Study Hub</a>
+    <p class="author-credit author-credit--footer">Made By Alfred Ramzy (Alfredo)</p>
+  </footer>
+
+  <div class="credit-badge" aria-hidden="true">Made By Alfred Ramzy (Alfredo)</div>
+
+  <script>
+    /* ========== PROGRESS BAR ========== */
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = pct + '%';
+    });
+
+    /* ========== THEME ========== */
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('pei-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dark) {
+        document.documentElement.removeAttribute('data-theme');
+        themeBtn.textContent = '🌙';
+        localStorage.setItem('pei-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️';
+        localStorage.setItem('pei-theme', 'dark');
+      }
+    });
+
+    /* ========== TEACHER MODE ========== */
+    const teacherBtn = document.getElementById('teacherBtn');
+    if (localStorage.getItem('pei-teacher') === 'true') {
+      document.documentElement.setAttribute('data-teacher', 'true');
+      teacherBtn.classList.add('active');
+    }
+    teacherBtn.addEventListener('click', () => {
+      const on = document.documentElement.getAttribute('data-teacher') === 'true';
+      if (on) {
+        document.documentElement.removeAttribute('data-teacher');
+        teacherBtn.classList.remove('active');
+        localStorage.setItem('pei-teacher', 'false');
+      } else {
+        document.documentElement.setAttribute('data-teacher', 'true');
+        teacherBtn.classList.add('active');
+        localStorage.setItem('pei-teacher', 'true');
+      }
+    });
+
+    /* ========== NAV ACTIVE ========== */
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(s => obs.observe(s));
+
+    /* ========== COPY CODE ========== */
+    document.querySelectorAll('.code-wrap').forEach(wrap => {
+      const btn = wrap.querySelector('.copy-btn');
+      const code = wrap.querySelector('code');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          btn.textContent = 'تم!';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 2000);
+        } catch {
+          btn.textContent = 'فشل';
+        }
+      });
+    });
+
+    /* ========== ROLL NUMBER DEMO (simulates setter validation) ========== */
+    let rollNo = 12;
+    const rollInput = document.getElementById('rollInput');
+    const setRollBtn = document.getElementById('setRollBtn');
+    const rollResult = document.getElementById('rollResult');
+    const currentRoll = document.getElementById('currentRoll');
+
+    function setRollNo(number) {
+      if (number > 50) {
+        return { ok: false, msg: 'Invalid roll no — الرقم أكبر من 50 ❌' };
+      }
+      rollNo = number;
+      return { ok: true, msg: 'تم التحديث بنجاح ✅' };
+    }
+
+    setRollBtn.addEventListener('click', () => {
+      const num = Number(rollInput.value);
+      if (Number.isNaN(num)) {
+        rollResult.style.display = 'block';
+        rollResult.className = 'demo-result err';
+        rollResult.textContent = 'أدخل رقم صحيح';
+        return;
+      }
+      const r = setRollNo(num);
+      rollResult.style.display = 'block';
+      rollResult.className = 'demo-result ' + (r.ok ? 'ok' : 'err');
+      rollResult.textContent = r.msg;
+      currentRoll.innerHTML = 'القيمة الحالية: <strong>' + rollNo + '</strong>';
+    });
+
+    /* ========== QUIZ DATA ========== */
+    const quizData = [
+      {
+        q: 'لما تستدعي len() على string و list و dict، إيه اللي بيحصل؟',
+        options: ['نفس النتيجة دايمًا', 'نفس الاسم، سلوك مختلف حسب النوع', 'لازم وراثة', 'بيعد bytes بس'],
+        correct: 1,
+        explain: 'ده Polymorphism — len() بتتصرف حسب نوع البيانات.'
+      },
+      {
+        q: 'India و USA عندهم capital() — ده Polymorphism من غير وراثة؟',
+        options: ['لا، لازم وراثة', 'أيوه، نفس اسم method في كلاسات مختلفة', 'لا، ده Encapsulation', 'لا، ده Inheritance'],
+        correct: 1,
+        explain: 'كفاية objects مختلفة بنفس اسم الـ method.'
+      },
+      {
+        q: 'Square و Circle يعملوا area() مختلف — ده اسمه إيه؟',
+        options: ['Encapsulation', 'Override', 'pass', 'Name mangling'],
+        correct: 1,
+        explain: 'الابن يغطي method الأب بنفس الاسم = Override.'
+      },
+      {
+        q: 'أي صيغة لـ private variable في Python؟',
+        options: ['self.name', 'self._name', 'self.__name', 'private name'],
+        correct: 2,
+        explain: 'اتنين underscore: self.__salary'
+      },
+      {
+        q: 'أي صيغة لـ protected (بالاتفاق)؟',
+        options: ['self.name', 'self._project', 'self.__project', '__self.project'],
+        correct: 1,
+        explain: 'underscore واحد: self._project'
+      },
+      {
+        q: 'get_roll_no() بيعمل إيه؟',
+        options: ['يعدّل private data', 'يقرأ private data (Getter)', 'يشغّل super()', 'يمنع الوراثة'],
+        correct: 1,
+        explain: 'Getter = قراءة البيانات المقفولة.'
+      },
+      {
+        q: 'لو set_roll_no(60) والقاعدة number > 50 invalid — إيه اللي يحصل؟',
+        options: ['يتحدث الرقم عادي', 'Invalid roll no ومش هيتحدث', 'Error في Python', 'بيحذف الكلاس'],
+        correct: 1,
+        explain: 'الـ setter بيتحقق قبل التعديل.'
+      },
+      {
+        q: 'صيغة Inheritance الصحيحة؟',
+        options: ['class Student: Person', 'class Student(Person):', 'class Student extends Person', 'inherit Student from Person'],
+        correct: 1,
+        explain: 'class Child(Parent): في Python.'
+      },
+      {
+        q: 'class Student(Person): pass — معنى pass؟',
+        options: ['الابن ميرثش', 'موجود ووارث بس مش مزود جديد دلوقتي', 'بيشغّل super تلقائي', 'بيحذف الأب'],
+        correct: 1,
+        explain: 'pass = placeholder — الوراثة شغالة.'
+      },
+      {
+        q: 'عشان تشغّل __init__ بتاع الأب من الابن تستخدم؟',
+        options: ['Parent().__init__()', 'super().__init__()', 'self.parent()', 'inherit()'],
+        correct: 1,
+        explain: 'super().__init__(...) في constructor الابن.'
+      }
+    ];
+
+    let quizAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizAnswers = new Array(quizData.length).fill(null);
+      document.getElementById('quizScoreBox').classList.remove('show');
+
+      quizData.forEach((item, qi) => {
+        const block = document.createElement('div');
+        block.className = 'quiz-q';
+        block.dataset.qi = qi;
+        block.innerHTML = '<h4>' + (qi + 1) + '. ' + item.q + '</h4><div class="quiz-options"></div><div class="quiz-feedback"></div>';
+        const opts = block.querySelector('.quiz-options');
+        const feedback = block.querySelector('.quiz-feedback');
+
+        item.options.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (quizAnswers[qi] !== null) return;
+            quizAnswers[qi] = oi;
+            const correct = oi === item.correct;
+            block.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+            btn.classList.add(correct ? 'correct' : 'wrong');
+            opts.querySelectorAll('.quiz-opt').forEach((o, j) => {
+              o.classList.add('disabled');
+              if (j === item.correct) o.classList.add('correct');
+            });
+            feedback.textContent = (correct ? '✅ ' : '❌ ') + item.explain;
+            feedback.style.color = correct ? 'var(--success)' : 'var(--danger)';
+            checkQuizComplete();
+          });
+          opts.appendChild(btn);
+        });
+        container.appendChild(block);
+      });
+    }
+
+    function checkQuizComplete() {
+      if (quizAnswers.some(a => a === null)) return;
+      const score = quizAnswers.reduce((s, a, i) => s + (a === quizData[i].correct ? 1 : 0), 0);
+      const box = document.getElementById('quizScoreBox');
+      document.getElementById('scoreNum').textContent = score + '/10';
+      const msg = document.getElementById('scoreMsg');
+      if (score === 10) msg.textContent = 'ممتاز! جاهز تشرح لأي حد 🎉';
+      else if (score >= 7) msg.textContent = 'كويس جدًا — راجع النقاط اللي غلطت فيها';
+      else msg.textContent = 'راجع الأقسام تاني وارجع للاختبار';
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('retryQuiz').addEventListener('click', () => {
+      renderQuiz();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
